@@ -1,14 +1,14 @@
 import http from "http";
-import app from "./app.js";
-import config from "./config/config.js";
-import connectDB from "./config/dbConnection.js";
+import app from "./app.ts";
+import config from "./config/config.ts";
+import connectDB from "./config/dbConnection.ts";
 
-let server;
+let server: any;
 const startServer = async () => {
   try {
     await connectDB();
     server = http.createServer(app);
-    server.listen(config.database.appPort, config.database.appHost, () => {
+    server.listen(config.database.appPort, () => {
       console.log(`${process.env.APP_NAME} running at ${process.env.APP_URL}`);
     });
   } catch (error) {

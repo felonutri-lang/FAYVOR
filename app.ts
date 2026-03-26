@@ -7,7 +7,7 @@ import pinoHttp from "pino-http";
 import helmet  from "helmet"
 import cors  from "cors"
 import { StatusCodes } from "./utils/statusCodes.util.ts";
-import config from "./config/config.js";
+import config from "./config/config.ts";
 
 const corsOptions = {
   optionsSuccessStatus: StatusCodes.OK,
@@ -38,8 +38,7 @@ app.use(pinoHttp({
     return {clientIp: userIP};
   }
 }));
-app.use(pinoHttp({ logger }));
-app.use(rateLimit(rateLimitOptions));
+app.use(rateLimit(rateLimitOptions as any));
 
 //Middlewares
 app.use(helmet());
@@ -49,7 +48,7 @@ app.use(cors(corsOptions));
 
 
 app.use((req, res, next) => {
-  next(new AppError("API Route Not Found", StatusCodes.NOT_FOUND));
+  // next(new AppError("API Route Not Found", StatusCodes.NOT_FOUND));
 });
 
 

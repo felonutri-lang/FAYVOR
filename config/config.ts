@@ -12,7 +12,7 @@ const database={
 const security={
     corsOrigin: process.env.CORS_ORIGIN,
     rateLimit: process.env.RATE_LIMIT,
-    windowsMsLimit: parseInt(process.env.WINDOWS_MS_LIMIT),
+    windowsMsLimit: parseInt(process.env.WINDOWS_MS_LIMIT!),
 }
 const config = {
   database,
