@@ -1,4 +1,5 @@
 import mongoose, { Schema } from "mongoose";
+import { IProfile } from "../src/interface/profile.interface";
 
 const profileSchema: Schema = new Schema({
     userId: {

@@ -1,3 +1,8 @@
+import mongoose from "mongoose";
+
 interface IProfile {
-  // Define your profile interface fields here
+  userId: mongoose.Schema.Types.ObjectId;
+  answers: string[];
 }
+
+export { IProfile }
